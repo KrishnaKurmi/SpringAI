@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Text Generator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px;
+        }
+
+        form {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        form select, form textarea{
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        form select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: #4f46e5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        form button:hover {
+            background: #4338ca;
+        }
+
+        form button:active {
+            transform: scale(0.98);
+        }
+
+        .response {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 640px;
+            margin: 32px auto 0;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .response h3 {
+            font-size: 18px;
+            color: #1f2937;
+            margin-bottom: 4px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .response p {
+            font-size: 15px;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+
+        .error{
+            color: red;
+        }
+
+        .response p:nth-of-type(1),
+        .response p:nth-of-type(2) {
+            font-weight: 600;
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+<form action="/home/generate" method="post">
+    <label for="prompt">Enter your prompt</label>
+    <textarea id="prompt" name="prompt" placeholder="What do you want to generate?" th:text="${prompt}"></textarea>
+    
+    <label for="mode">Select Mode</label>
+    <select id="mode" name="mode" required>
+        <option selected disabled>Select Mode</option>
+        <option value="override">Normal</option>
+        <option value="default">Creative</option>
+    </select>
+
+    <strong class="error" th:if="${error}" th:text="${error}"></strong>
+
+    <button type="submit">Generate</button>
+</form>
+
+<div class="response" th:if="${response}">
+    <h3>AI Response:</h3>
+<!--    <p th:text="'Mode: ' + ${mode}"></p>-->
+    <p th:text="'Temperature: ' + ${temperature}"></p>
+    <p th:text="${response}"></p>
+</div>
+</body>
+</html>

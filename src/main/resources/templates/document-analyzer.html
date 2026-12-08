@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Analyzer | AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 750;
+            color: #635bdb;
+        }
+
+        .nav-tag {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            color: #172033;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .main-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.05);
+        }
+
+        .field {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 650;
+            margin-bottom: 10px;
+        }
+
+        select, textarea, input {
+            width: 100%;
+            border: 1px solid #dce1eb;
+            border-radius: 9px;
+            padding: 14px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: #334155;
+            transition: 0.2s;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #635bdb;
+            box-shadow: 0 0 0 3px rgba(99,91,219,0.1);
+        }
+
+        textarea {
+            min-height: 230px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .hint {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #635bdb;
+            color: white;
+            font-size: 15px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .analyze-btn:hover {
+            background: #5047c5;
+            transform: translateY(-1px);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .result-header h2 {
+            font-size: 20px;
+        }
+
+        .result-tag {
+            background: #e9e7ff;
+            color: #635bdb;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .result-box {
+            background: #111827;
+            color: #d1fae5;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 100px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 30px auto;
+            }
+
+            .main-card {
+                padding: 22px 17px;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">DocuMind AI</div>
+    <div class="nav-tag">AI Powered Document Analyzer</div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Document Analyzer</h1>
+        <p>Extract meaningful information from your documents using AI.</p>
+    </div>
+
+    <div class="main-card">
+
+        <form id="analyzeForm">
+
+            <div class="field">
+                <label for="documentType">Enter Document Type</label>
+
+                <input type="text" id="documentType">
+            </div>
+
+            <div class="field">
+                <label for="documentText">Document Content</label>
+
+                <textarea
+                        id="documentText"
+                        placeholder="Paste your document text here..."
+                        required></textarea>
+
+                <div class="hint">
+                    Paste the extracted text from your document for AI analysis.
+                </div>
+            </div>
+
+            <button type="submit" class="analyze-btn" id="analyzeBtn">
+                ✦ Analyze Document
+            </button>
+
+        </form>
+
+        <div class="error" id="errorBox"></div>
+
+        <div class="result-section" id="resultSection">
+
+            <div class="result-header">
+                <h2>Analysis Results</h2>
+                <span class="result-tag">AI Generated</span>
+            </div>
+
+            <pre class="result-box" id="resultBox"></pre>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Powered by Spring Boot & Spring AI
+</div>
+
+<script>
+    const form = document.getElementById("analyzeForm");
+    const button = document.getElementById("analyzeBtn");
+    const resultSection = document.getElementById("resultSection");
+    const resultBox = document.getElementById("resultBox");
+    const errorBox = document.getElementById("errorBox");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const documentType =
+            document.getElementById("documentType").value;
+
+        const text =
+            document.getElementById("documentText").value;
+
+        if (!documentType || !text.trim()) {
+            return;
+        }
+
+        button.disabled = true;
+        button.innerText = "Analyzing Document...";
+
+        resultSection.style.display = "none";
+        errorBox.style.display = "none";
+
+        try {
+
+            const response = await fetch("/document/analyze", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    documentType: documentType,
+                    text: text
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "Analysis failed. Server returned " + response.status
+                );
+            }
+
+            const result = await response.json();
+
+            resultBox.textContent =
+                JSON.stringify(result, null, 4);
+
+            resultSection.style.display = "block";
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+            errorBox.style.display = "block";
+
+        } finally {
+
+            button.disabled = false;
+            button.innerText = "✦ Analyze Document";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Test Case Generator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            color: #635bdb;
+        }
+
+        .hero {
+            padding: 45px 0 25px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            color: #64748b;
+        }
+
+        .main-card {
+            background: white;
+            border: 1px solid #e8ebf2;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.03);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #dce1eb;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #7770e8;
+            box-shadow: 0 0 0 3px rgba(99,91,219,0.12);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .generate-btn {
+            background: #635bdb;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 22px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .generate-btn:hover {
+            background: #5048c6;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .test-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 16px;
+            transition: 0.2s;
+        }
+
+        .test-card:hover {
+            border-color: #b9b4f5;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .tc-number {
+            background: #eeedff;
+            color: #635bdb;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tc-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .tc-detail {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .detail-heading {
+            color: #1e293b;
+            font-weight: 700;
+            margin-top: 13px;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .result-section {
+            margin-top: 35px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #94a3b8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px 0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 576px) {
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .main-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="brand">✦ TestCase AI</div>
+        <span class="badge text-bg-light border">AI Powered QA</span>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="hero text-center">
+        <h1>AI Test Case Generator</h1>
+        <p class="mt-2">
+            Generate professional software test cases using AI.
+            Save time and improve your testing process.
+        </p>
+    </div>
+
+    <!-- Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="main-card">
+
+                <h5 class="section-title mb-4">
+                    Application Requirements
+                </h5>
+
+                <form th:action="@{/testcase/generate}"
+                      method="post"
+                      id="testForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Application Name</label>
+                        <input type="text"
+                               name="applicationName"
+                               class="form-control"
+                               placeholder="e.g. Online Shopping Application"
+                               th:value="${applicationName}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Feature Name</label>
+                        <input type="text"
+                               name="featureName"
+                               class="form-control"
+                               placeholder="e.g. User Login"
+                               th:value="${featureName}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Feature Description</label>
+                        <textarea name="featureDescription"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Describe how this feature works, its requirements, validations and expected behavior..."
+                                  th:text="${featureDescription}"
+                                  required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Number of Test Cases</label>
+                        <select name="totalTC" class="form-select" required>
+                            <option value="5" th:selected="${totalTC == '5'}">5 Test Cases</option>
+                            <option value="10" th:selected="${totalTC == '10'}">10 Test Cases</option>
+                            <option value="15" th:selected="${totalTC == '15'}">15 Test Cases</option>
+                            <option value="20" th:selected="${totalTC == '20'}">20 Test Cases</option>
+                            <option value="25" th:selected="${totalTC == '25'}">25 Test Cases</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        ✦ Generate Test Cases
+                    </button>
+
+                </form>
+
+                <!-- Loading -->
+                <div class="loading" id="loading">
+                    <div class="spinner-border text-primary mb-3"></div>
+                    <h6 class="fw-bold">AI is generating your test cases...</h6>
+                    <p class="text-muted small">
+                        Analyzing requirements and preparing test scenarios.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Error -->
+    <div class="row justify-content-center mt-4"
+         th:if="${error != null}">
+        <div class="col-lg-9">
+            <div class="alert alert-danger">
+                <strong>Generation Failed!</strong>
+                <p class="mb-0" th:text="${error}"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="result-section"
+         th:if="${result != null}">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h4 class="section-title mb-1">Generated Test Cases</h4>
+                <p class="text-muted small mb-0">
+                    Application:
+                    <strong th:text="${applicationName}"></strong>
+                    |
+                    Feature:
+                    <strong th:text="${featureName}"></strong>
+                </p>
+            </div>
+
+            <span class="badge text-bg-success p-2">
+                <span th:text="${#lists.size(result)}"></span> Test Cases Generated
+            </span>
+        </div>
+
+        <div th:each="tc, iter : ${result}" class="test-card">
+
+            <div>
+                <span class="tc-number">
+                    TC-<span th:text="${iter.count}"></span>
+                </span>
+            </div>
+
+            <div class="tc-detail mt-3"
+                 th:text="${tc}"></div>
+
+        </div>
+
+        <div class="text-end mt-3">
+            <button class="btn btn-outline-primary btn-sm"
+                    onclick="window.print()">
+                Print Test Cases
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state"
+         th:if="${result == null and error == null}">
+        <h5>Ready to generate?</h5>
+        <p class="small">
+            Enter your application requirements above to get started.
+        </p>
+    </div>
+
+</div>
+
+<footer class="footer">
+    Powered by AI | Intelligent Software Testing
+</footer>
+
+<script>
+    document.getElementById("testForm").addEventListener("submit", function() {
+        document.getElementById("generateBtn").disabled = true;
+        document.getElementById("generateBtn").innerText = "Generating...";
+        document.getElementById("loading").style.display = "block";
+    });
+</script>
+
+</body>
+</html>

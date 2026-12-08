@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .editor-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 350px;
+            resize: vertical;
+            background: #020617;
+            color: #a5f3fc;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 18px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            outline: none;
+            tab-size: 4;
+        }
+
+        textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+        }
+
+        .submit-btn {
+            display: block;
+            margin-top: 18px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #0369a1;
+        }
+
+        .error {
+            background: #7f1d1d;
+            border: 1px solid #ef4444;
+            color: #fecaca;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .result-heading {
+            color: #4ade80;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .suggestion {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .check {
+            color: #4ade80;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .editor-card, .result-section {
+                padding: 16px;
+            }
+
+            textarea {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>AI Code Reviewer</h1>
+        <p>Analyze your code and get intelligent suggestions to improve it.</p>
+    </div>
+
+    <div class="editor-card">
+
+        <div class="section-title">Enter Your Source Code</div>
+
+        <div th:if="${error}" class="error">
+            <strong>Error:</strong>
+            <span th:text="${error}"></span>
+        </div>
+
+        <form action="/code/review" method="post">
+
+            <textarea
+                    name="code"
+                    id="code"
+                    placeholder="// Paste your Java, Python, C++, JavaScript or other code here..."
+                    required
+                    th:text="${code}"></textarea>
+
+            <button type="submit" class="submit-btn">
+                Review My Code
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- AI Review Results -->
+
+    <div class="result-section" th:if="${result != null}">
+
+        <h2 class="result-heading">
+            AI Review Suggestions
+        </h2>
+
+        <div th:if="${#lists.isEmpty(result)}" class="empty">
+            No suggestions were generated.
+        </div>
+
+        <div th:each="suggestion : ${result}" class="suggestion">
+
+            <span class="check">&#10003;</span>
+
+            <span th:text="${suggestion}"></span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

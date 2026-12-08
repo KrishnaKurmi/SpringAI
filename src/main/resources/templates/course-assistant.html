@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/course-assistant/ask" method="post">
+    <textarea id="question" name="question" placeholder="Ask Anything related to Xansa Courses..."></textarea>
+    <button type="submit">Ask AI</button>
+</form>
+<div
+    class="response" th:if="${response}"
+><h3>
+    AI Response
+</h3>
+    <p th:text="${response}"></p>
+
+</div>
+</body>
+</html>

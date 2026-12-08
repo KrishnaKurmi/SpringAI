@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Java Courses</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Recommended Java Courses</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Course Name</th>
+        <th>Duration (Hours)</th>
+        <th>Level</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="course, stat : ${courses}">
+        <td th:text="${stat.index + 1}"></td>
+        <td th:text="${course.courseName}"></td>
+        <td th:text="${course.durationHours}"></td>
+        <td th:text="${course.level}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
